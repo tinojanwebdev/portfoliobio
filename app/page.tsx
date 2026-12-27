@@ -8,6 +8,7 @@ import { cms } from '@/lib/cms'
 
 const portraitUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/portrait_formal_reference_style.png-NMeBrkt0MMNyrzEQLqCYXk2yazut11.webp'
 const email = 'tamilmarantwebdep@gmail.com'
+const basePath = process.env.GITHUB_PAGES === 'true' ? '/portfoliobio' : ''
 
 export default async function Page() {
   const entries = (await cms.getEntries('portfolio'))
@@ -47,7 +48,7 @@ export default async function Page() {
           <p className="hero-description">Full-stack developer focused on practical web products, business systems, and cloud-ready software.</p>
           <div className="hero-links">
             <a className="button-primary" href="#projects">Explore my work <ArrowDownRight aria-hidden="true" size={17} /></a>
-            <a className="cv-link" href="/tamilmaran-tinojan-cv.pdf" rel="noreferrer" target="_blank">View my CV <ArrowUpRight aria-hidden="true" size={16} /></a>
+            <a className="cv-link" href={`${basePath}/tamilmaran-tinojan-cv.pdf`} rel="noreferrer" target="_blank">View my CV <ArrowUpRight aria-hidden="true" size={16} /></a>
           </div>
           <div className="hero-location"><MapPin aria-hidden="true" size={15} /> Vavuniya, Sri Lanka <span>·</span> Available for freelance</div>
         </div>

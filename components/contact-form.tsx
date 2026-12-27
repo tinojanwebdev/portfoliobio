@@ -6,15 +6,21 @@ import { ArrowUpRight } from 'lucide-react'
 export function ContactForm() {
   const [notice, setNotice] = useState('')
   const [isSending, setIsSending] = useState(false)
+  const contactApiUrl = process.env.NEXT_PUBLIC_CONTACT_API_URL
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
+    if (!contactApiUrl) {
+      setNotice('The contact form is not connected yet. Please try again later.')
+      return
+    }
+
     setIsSending(true)
     setNotice('')
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(contactApiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.fromEntries(new FormData(form))),

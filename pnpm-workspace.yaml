@@ -3,4 +3,3 @@ pmOnFail: ignore
 minimumReleaseAgeExclude:
   - '@next/*'
   - next
-  - nodemailer@11.4.1
