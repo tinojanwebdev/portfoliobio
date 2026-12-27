@@ -27,3 +27,4 @@ This is a public endpoint URL, not a secret. The Gmail credentials stay in the V
 In the GitHub repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow deploys every push to `main`.
 
 The site URL will be `https://tinojanwebdev.github.io/portfoliobio/`.
+Contact backend configured.
